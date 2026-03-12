@@ -10,7 +10,39 @@ Sinh viên cần:
 2. Tìm tối thiểu 8 lỗi trong source code.
 3. Phân loại mỗi lỗi vào 1 trong 2 nhóm:
    - `syntax`
+   ### Lỗi thiếu ;
+      Vị trí: customers.php
+      Lỗi: $activeCustomers = []
+      Sửa: $activeCustomers = [];
+   ### Lỗi thiếu )
+      Vị trí: reports.php 
+      Lỗi: foreach ($totalsByCategory as $category => $total
+      Sửa: foreach ($totalsByCategory as $category => $total)
+   ### Lỗi thiếu ,
+      Vị trí: settings.php
+      Lỗi:  'timezone' => 'Asia/Ho_Chi_Minh'
+      Sửa:  'timezone' => 'Asia/Ho_Chi_Minh',
    - `logic`
+   ### Lỗi tính Discount
+      Vị trí: checkout.php
+      Lỗi: discountPercent = 10
+      Sửa: discountPercent = 0.1
+   ### Lỗi tính VAT 
+      Vị trí: checkout.php
+      Lỗi: $vat = $subtotal * 0.1;
+      Sửa: $vat = ($subtotal - $discountValue) * 0.1;
+   ### Lỗi tính shipping fee
+      Vị trí: checkout.php
+      Lỗi: $shippingFee = $subtotal >= 50 ? 5 : 0;
+      Sửa: $shippingFee = $subtotal >= 50 ? 0 : 5;
+   ### Lỗi sắp xếp ngược pending order
+      Vị trí: orders.php
+      Lỗi: return $left['id'] <=> $right['id'];
+      Sửa: return $right['id'] <=> $left['id'];
+   ### Lỗi điều kiện kiểm tra order
+      Vị trí: orders.php
+      Lỗi: if ($order['status'] != 'completed') 
+      Sửa: if ($order['status'] == 'pending') 
 4. Sửa tất cả lỗi để các trang hoạt động đúng.
 
 ## Cách chạy
